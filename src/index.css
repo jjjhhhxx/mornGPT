@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dynamic viewport height for mobile address bar */
+:root {
+  --vh: 1vh;
+}
+
+/* Hide scrollbars cross-browser while keeping scroll */
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  background: theme(colors.base.50);
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Safe area helper */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Buttons baseline */
+.btn {
+  @apply inline-flex items-center justify-center rounded-xl px-3 py-2 text-sm font-medium transition-colors shadow-soft;
+}
+.btn-blue {
+  @apply bg-brand-500 text-white hover:bg-brand-600 active:bg-brand-700;
+}
+.btn-ghost {
+  @apply bg-white text-slate-700 hover:bg-slate-50 active:bg-slate-100;
+}
+.btn-muted {
+  @apply bg-base-100 text-slate-700 hover:bg-base-200 active:bg-base-300;
+}
+
+/* Card-like surfaces */
+.surface {
+  @apply bg-white rounded-2xl shadow-soft;
+}
